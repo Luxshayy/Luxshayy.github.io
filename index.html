@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lakshay Khandelwal · Software Developer</title>
+  <meta name="description" content="Lakshay Khandelwal is an IT graduate and software developer building full-stack web apps (FinTrack, RemoteShiksha), a voice-controlled game (Voxora) and a hobby x86-64 operating system. Published ML research at ICICC-2026.">
+  <meta name="author" content="Lakshay Khandelwal">
+  <meta name="theme-color" content="#0A0D14" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#EEF0F3" media="(prefers-color-scheme: light)">
+  <meta name="color-scheme" content="dark light">
+  <!-- TODO: replace with your final URL once deployed (e.g. https://luxshayy.github.io/) -->
+  <link rel="canonical" href="https://luxshayy.github.io/">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lakshay Khandelwal · Software Developer">
+  <meta property="og:description" content="Full-stack web apps, a voice-controlled game, published ML research and an operating system in progress.">
+  <meta property="og:url" content="https://luxshayy.github.io/">
+  <!-- Social crawlers need an absolute URL for images. Update if your domain differs. -->
+  <meta property="og:image" content="https://luxshayy.github.io/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lakshay Khandelwal, software developer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lakshay Khandelwal · Software Developer">
+  <meta name="twitter:description" content="Full-stack web apps, a voice-controlled game, published ML research and an operating system in progress.">
+  <meta name="twitter:image" content="https://luxshayy.github.io/assets/og-image.png">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <!-- Fonts: Anybody (display, variable width axis), Instrument Sans (text), Martian Mono (terminal accents) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,300..900&family=Instrument+Sans:wght@400..700&family=Martian+Mono:wght@300..600&display=swap">
+
+  <!-- Runs before first paint: apply saved theme and decide whether the boot intro plays.
+       Kept inline and tiny so there is no flash of the wrong theme. -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var t = localStorage.getItem('lk-theme');
+        if (t === 'light' || t === 'dark') d.dataset.theme = t;
+        else if (window.matchMedia('(prefers-color-scheme: light)').matches) d.dataset.theme = 'light';
+      } catch (e) {}
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var seen = false;
+      try { seen = sessionStorage.getItem('lk-booted') === '1'; } catch (e) {}
+      if (!reduce && !seen) d.classList.add('booting');
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Lakshay Khandelwal",
+    "jobTitle": "Software Developer",
+    "url": "https://luxshayy.github.io/",
+    "image": "https://luxshayy.github.io/assets/lakshay.jpg",
+    "email": "mailto:lakshaykhandelwal1801@gmail.com",
+    "sameAs": [
+      "https://www.linkedin.com/in/lakshay-khandelwal-5208a3279/",
+      "https://github.com/Luxshayy"
+    ],
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Bhagwan Parshuram Institute of Technology",
+      "address": "Rohini, Delhi, India"
+    },
+    "knowsAbout": ["C++", "JavaScript", "Node.js", "Express", "React", "MongoDB", "Machine Learning", "Operating Systems"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ───────────── Boot intro (shown only when <html> has .booting; JS removes it, CSS also times it out) ───────────── -->
+  <div class="boot" id="boot" aria-hidden="true">
+    <pre class="boot__log" id="bootLog"></pre>
+    <p class="boot__skip">Press any key to skip</p>
+  </div>
+
+  <!-- ───────────── Header ───────────── -->
+  <header class="site-header" id="header">
+    <a class="brand" href="#top" aria-label="Lakshay Khandelwal, back to top">
+      <span class="brand__mark" aria-hidden="true">lk</span><span class="brand__cursor" aria-hidden="true"></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#journey">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header__tools">
+      <button class="kbd-btn" type="button" id="openPalette" aria-haspopup="dialog" aria-controls="palette">
+        <span class="kbd-btn__label">Commands</span>
+        <kbd><span class="mod-key">Ctrl</span> K</kbd>
+      </button>
+      <button class="icon-btn" type="button" id="themeToggle" aria-label="Switch to light theme">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+  </header>
+
+  <main id="main">
+    <!-- ───────────── Hero ───────────── -->
+    <section class="hero" id="top" aria-labelledby="heroName">
+      <canvas class="hero__field" id="field" aria-hidden="true"></canvas>
+      <div class="hero__inner">
+        <p class="prompt"><span class="prompt__user">lakshay@kairox</span><span class="prompt__path">:~$</span> whoami</p>
+        <h1 class="hero__name" id="heroName" aria-label="Lakshay Khandelwal">
+          <span class="hero__line" aria-hidden="true" data-kinetic>Lakshay</span>
+          <span class="hero__line" aria-hidden="true" data-kinetic>Khandelwal</span>
+        </h1>
+        <p class="hero__role">
+          <span class="sr-only">Aspiring Software Developer, Software Engineer, Full-Stack Developer</span>
+          <span class="typer" aria-hidden="true"><span class="typer__gt">&gt;</span> <span id="typer">Aspiring Software Developer</span><span class="typer__caret"></span></span>
+        </p>
+        <p class="hero__lede">IT graduate building full-stack web apps, a voice-controlled game and, one phase at a time, an operating system from scratch.</p>
+        <div class="hero__cta">
+          <a class="btn btn--solid" href="#projects" data-magnetic>See my work</a>
+          <a class="btn btn--ghost" href="assets/resume.pdf" download data-magnetic>Download résumé</a>
+        </div>
+      </div>
+      <div class="hero__foot">
+        <span>B.Tech IT, BPIT Delhi, 2026</span>
+        <a class="hero__scroll" href="#about">Scroll<span aria-hidden="true"></span></a>
+      </div>
+    </section>
+
+    <!-- ───────────── About ───────────── -->
+    <section class="section about" id="about" aria-labelledby="aboutTitle">
+      <div class="wrap about__grid">
+        <figure class="portrait" data-tilt>
+          <div class="portrait__frame">
+            <img src="assets/lakshay.jpg" alt="Portrait of Lakshay Khandelwal smiling, wearing glasses and a white shirt" width="933" height="1326" loading="lazy" decoding="async" id="portraitImg">
+            <span class="portrait__fallback" aria-hidden="true">LK</span>
+            <span class="portrait__scan" aria-hidden="true"></span>
+          </div>
+          <figcaption class="portrait__cap"><span>lakshay.jpg</span><span>hover for colour</span></figcaption>
+        </figure>
+
+        <div class="about__text">
+          <p class="path">~/about</p>
+          <h2 class="h2" id="aboutTitle" data-reveal>I like knowing how things work, all the way down.</h2>
+          <p class="lead">I’m an IT graduate with a published machine-learning research paper, hands-on full-stack and dashboard development, and strong problem-solving foundations from 200+ C++ problems solved.</p>
+          <p>Customer-facing work at Amazon and presenting at an international conference taught me to explain technical things clearly. I write web apps in JavaScript and Node, think in C++, and I’m currently planning a hobby operating system in C and x86-64 Assembly.</p>
+
+          <dl class="stats">
+            <div class="stat"><dt>C++ problems solved</dt><dd><span data-count="200">200</span>+</dd></div>
+            <div class="stat"><dt>Projects live or in progress</dt><dd><span data-count="4">4</span></dd></div>
+            <div class="stat"><dt>Published research paper</dt><dd><span data-count="1">1</span></dd></div>
+          </dl>
+
+          <div class="edu">
+            <p class="edu__deg">B.Tech in Information Technology</p>
+            <p class="edu__school">Bhagwan Parshuram Institute of Technology, Rohini, Delhi. Graduated June 2026.</p>
+            <ul class="chips chips--quiet" aria-label="Coursework">
+              <li>Artificial Intelligence</li><li>DBMS</li><li>Data Structures &amp; Algorithms (C++)</li><li>Operating Systems</li><li>Computer Networks</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Projects (pinned horizontal track on large screens) ───────────── -->
+    <section class="section projects" id="projects" aria-labelledby="projectsTitle">
+      <div class="track" id="track">
+        <div class="track__sticky">
+          <div class="track__rail" id="rail">
+            <!-- The heading rides along as the first panel of the horizontal track -->
+            <div class="projects__head">
+              <p class="path">~/projects</p>
+              <h2 class="h2" id="projectsTitle" data-reveal>Things I’ve shipped, and one I’m still building.</h2>
+              <p class="projects__hint" aria-hidden="true">Keep scrolling<span></span></p>
+            </div>
+            <ol class="proj-list">
+
+            <!-- FinTrack -->
+            <li class="proj" data-spot>
+              <a class="proj__shot" href="https://fintrack-frontend-tjot.onrender.com" target="_blank" rel="noopener" aria-label="Open FinTrack live site (opens in new tab)">
+                <span class="browser" aria-hidden="true"><i></i><i></i><i></i><span>fintrack-frontend-tjot.onrender.com</span></span>
+                <!-- Abstract cash-flow motif. To use a real screenshot instead, save assets/shots/fintrack.webp (1280×800) and replace this <svg> with:
+                     <img src="assets/shots/fintrack.webp" alt="Screenshot of FinTrack" width="1280" height="800" loading="lazy"> -->
+                <svg class="art art--fin" viewBox="0 0 640 400" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+                  <g class="art__grid"><path d="M40 80H600M40 160H600M40 240H600M40 320H600"/></g>
+                  <g class="art__bars"><rect x="70" y="200" width="44" height="120"/><rect x="160" y="150" width="44" height="170"/><rect x="250" y="230" width="44" height="90"/><rect x="340" y="120" width="44" height="200"/><rect x="430" y="170" width="44" height="150"/><rect x="520" y="95" width="44" height="225"/></g>
+                  <path class="art__line" d="M92 230 L182 180 L272 250 L362 140 L452 190 L542 110"/>
+                  <g class="art__dots"><circle cx="92" cy="230" r="6"/><circle cx="182" cy="180" r="6"/><circle cx="272" cy="250" r="6"/><circle cx="362" cy="140" r="6"/><circle cx="452" cy="190" r="6"/><circle cx="542" cy="110" r="8"/></g>
+                </svg>
+              </a>
+              <div class="proj__body">
+                <div class="proj__meta"><span class="badge badge--live">Live</span><span class="proj__kind">Full-stack web app</span></div>
+                <h3 class="proj__title">FinTrack</h3>
+                <p class="proj__sub">Personal-finance dashboard</p>
+                <p>Track income, expenses, cash flow and balance. Summary cards, spending-by-category charts, a six-month cash-flow trend, and an insights endpoint that finds your biggest expense category, month-over-month change and average monthly net. JWT auth, backend tests with <code>node --test</code>, deployed on Render with MongoDB Atlas.</p>
+                <ul class="chips" aria-label="Tech stack">
+                  <li>React 19</li><li>Vite</li><li>Recharts</li><li>Node.js</li><li>Express 5</li><li>MongoDB</li><li>JWT + bcrypt</li>
+                </ul>
+                <div class="proj__links">
+                  <a class="link" href="https://fintrack-frontend-tjot.onrender.com" target="_blank" rel="noopener">Live site<span class="sr-only"> (opens in new tab)</span></a>
+                  <a class="link" href="https://github.com/Luxshayy/FinTrack" target="_blank" rel="noopener">Source code<span class="sr-only"> (opens in new tab)</span></a>
+                </div>
+              </div>
+            </li>
+
+            <!-- RemoteShiksha -->
+            <li class="proj" data-spot>
+              <a class="proj__shot" href="https://remoteshiksha.onrender.com" target="_blank" rel="noopener" aria-label="Open RemoteShiksha live site (opens in new tab)">
+                <span class="browser" aria-hidden="true"><i></i><i></i><i></i><span>remoteshiksha.onrender.com</span></span>
+                <!-- Abstract classroom motif. Swap for assets/shots/remoteshiksha.webp the same way as FinTrack. -->
+                <svg class="art art--rs" viewBox="0 0 640 400" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+                  <rect class="art__board" x="70" y="50" width="300" height="170" rx="6"/>
+                  <path class="art__line" d="M100 95H300M100 130H260M100 165H330"/>
+                  <g class="art__chat"><rect x="410" y="60" width="170" height="44" rx="22"/><rect x="440" y="120" width="140" height="44" rx="22"/><rect x="410" y="180" width="120" height="44" rx="22"/></g>
+                  <g class="art__people">
+                    <circle cx="110" cy="290" r="16"/><circle cx="180" cy="290" r="16"/><circle cx="250" cy="290" r="16"/><circle cx="320" cy="290" r="16"/><circle cx="390" cy="290" r="16"/><circle cx="460" cy="290" r="16"/><circle cx="530" cy="290" r="16"/>
+                    <circle cx="145" cy="345" r="16"/><circle cx="215" cy="345" r="16"/><circle cx="285" cy="345" r="16"/><circle cx="355" cy="345" r="16"/><circle cx="425" cy="345" r="16"/><circle cx="495" cy="345" r="16"/>
+                  </g>
+                </svg>
+              </a>
+              <div class="proj__body">
+                <div class="proj__meta"><span class="badge badge--live">Live</span><span class="proj__kind">E-learning platform</span></div>
+                <h3 class="proj__title">RemoteShiksha</h3>
+                <p class="proj__sub">Remote classroom for students in rural areas</p>
+                <p>Three roles with role-based access. Students enrol, take timed quizzes, join live classes with chat, post doubts and ask an AI teacher for step-by-step explanations. Teachers build courses, lectures and quizzes and run YouTube live streams. Admins manage users, courses and platform stats.</p>
+                <ul class="chips" aria-label="Tech stack">
+                  <li>Node.js</li><li>Express 5</li><li>MongoDB</li><li>Socket.IO</li><li>Cloudinary</li><li>Groq · Llama 3.3 70B</li><li>Vanilla JS</li>
+                </ul>
+                <div class="proj__links">
+                  <a class="link" href="https://remoteshiksha.onrender.com" target="_blank" rel="noopener">Live site<span class="sr-only"> (opens in new tab)</span></a>
+                  <a class="link" href="https://github.com/Luxshayy/RemoteShiksha" target="_blank" rel="noopener">Source code<span class="sr-only"> (opens in new tab)</span></a>
+                </div>
+              </div>
+            </li>
+
+            <!-- Voxora -->
+            <li class="proj" data-spot>
+              <a class="proj__shot" href="https://luxshayy.github.io/Voxora" target="_blank" rel="noopener" aria-label="Play Voxora (opens in new tab)">
+                <span class="browser" aria-hidden="true"><i></i><i></i><i></i><span>luxshayy.github.io/Voxora</span></span>
+                <!-- Voice waveform motif. Swap for assets/shots/voxora.webp the same way as FinTrack. -->
+                <span class="art art--vox" aria-hidden="true">
+                  <span class="vox__wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                  <span class="vox__words"><span>“Jump”</span><span>“Dash”</span><span>“Attack”</span><span>“Shield”</span></span>
+                </span>
+              </a>
+              <div class="proj__body">
+                <div class="proj__meta"><span class="badge badge--hack">Hackathon</span><span class="proj__kind">Voice-controlled 2D platformer</span></div>
+                <h3 class="proj__title">Voxora</h3>
+                <p class="proj__sub">Built for 0 taps</p>
+                <p>A hands-free action platformer. Say “Jump”, “Dash”, “Attack” or “Shield”, and your vocal pitch sets the jump height. Accessibility-first for casual mobile gamers in India: Hindi, Hinglish and English commands, voice-only menus, mic calibration and a spoken guide. Planned: ten levels with a boss at level 10.</p>
+                <ul class="chips" aria-label="Highlights">
+                  <li>Voice input</li><li>Pitch control</li><li>Hindi / Hinglish / English</li><li>Accessibility</li>
+                </ul>
+                <!-- TODO: add Voxora's tech stack chips (engine/libraries) — not listed in the brief -->
+                <div class="proj__links">
+                  <a class="link" href="https://luxshayy.github.io/Voxora" target="_blank" rel="noopener">Play it<span class="sr-only"> (opens in new tab)</span></a>
+                  <a class="link" href="https://github.com/Luxshayy/Voxora" target="_blank" rel="noopener">Source code<span class="sr-only"> (opens in new tab)</span></a>
+                </div>
+              </div>
+            </li>
+
+            <!-- KairoxOS -->
+            <li class="proj proj--os" data-spot>
+              <div class="proj__shot proj__shot--os" aria-hidden="true">
+                <span class="browser"><i></i><i></i><i></i><span>qemu-system-x86_64</span></span>
+                <pre class="qemu"><span class="q-dim">SeaBIOS (version rel-1.16)</span>
+<span class="q-dim">Booting from Hard Disk...</span>
+
+<span class="q-amb">KairoxOS*</span> roadmap
+  [ <b>..</b> ] boot
+  [    ] kernel output
+  [    ] interrupts
+  [    ] keyboard
+  [    ] memory management
+  [    ] processes / scheduler
+  [    ] user mode + syscalls
+  [    ] filesystem
+  [    ] shell
+  [    ] networking / GUI (optional)
+
+<span class="q-dim">status: planning</span><span class="q-caret"></span></pre>
+              </div>
+              <div class="proj__body">
+                <div class="proj__meta"><span class="badge badge--wip">In progress</span><span class="proj__kind">Hobby operating system</span></div>
+                <h3 class="proj__title">KairoxOS<sup>*</sup></h3>
+                <p class="proj__sub">x86-64, from scratch, for learning</p>
+                <p>An educational operating system written in C and x86-64 Assembly and tested in QEMU, developed on Windows with WSL2. It follows a 12-phase roadmap from boot and kernel output through interrupts, memory management, a scheduler, syscalls, a filesystem and a shell. Early stage and in active planning, so there’s nothing to boot yet.</p>
+                <ul class="chips" aria-label="Tech stack">
+                  <li>C</li><li>x86-64 Assembly</li><li>QEMU</li><li>WSL2</li><li>Git</li>
+                </ul>
+                <p class="footnote">*working name, subject to change</p>
+              </div>
+            </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lab: smaller repos -->
+      <div class="wrap lab">
+        <h3 class="lab__title">Small builds</h3>
+        <ul class="lab__list">
+          <li><a href="https://github.com/Luxshayy/Snake-Game" target="_blank" rel="noopener"><span class="lab__name">Snake-Game</span><span class="lab__desc">The classic snake game.</span><span class="sr-only"> (opens GitHub in new tab)</span></a></li>
+          <li><a href="https://github.com/Luxshayy/Tic-Tac-Toe" target="_blank" rel="noopener"><span class="lab__name">Tic-Tac-Toe</span><span class="lab__desc">Noughts and crosses.</span><span class="sr-only"> (opens GitHub in new tab)</span></a></li>
+          <li><a href="https://github.com/Luxshayy/Solar-System-Animation" target="_blank" rel="noopener"><span class="lab__name">Solar-System-Animation</span><span class="lab__desc">An animated solar system.</span><span class="sr-only"> (opens GitHub in new tab)</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ───────────── Research & experience timeline ───────────── -->
+    <section class="section journey" id="journey" aria-labelledby="journeyTitle">
+      <div class="wrap">
+        <p class="path">~/experience</p>
+        <h2 class="h2" id="journeyTitle" data-reveal>Research and experience</h2>
+
+        <ol class="timeline" id="timeline">
+          <li class="tl">
+            <p class="tl__when"><time datetime="2026-08">Aug</time> – <time datetime="2026-10">Oct 2026</time></p>
+            <div class="tl__body">
+              <h3 class="tl__role">Customer Service Associate</h3>
+              <p class="tl__org">Amazon Development Centre (India) Pvt. Ltd., Noida</p>
+              <p>Resolved customer and account issues while meeting SLA and quality targets. Used internal tools and structured troubleshooting to find root causes, and worked with internal teams on complex cases.</p>
+            </div>
+          </li>
+          <li class="tl">
+            <p class="tl__when"><time datetime="2026-06">Jun 2026</time></p>
+            <div class="tl__body">
+              <h3 class="tl__role">B.Tech, Information Technology</h3>
+              <p class="tl__org">Bhagwan Parshuram Institute of Technology, Delhi</p>
+              <p>Graduated with coursework in AI, DBMS, Data Structures &amp; Algorithms in C++, Operating Systems and Computer Networks.</p>
+            </div>
+          </li>
+          <li class="tl tl--research">
+            <!-- TODO: add the exact presentation month and a link to the published paper (DOI) -->
+            <p class="tl__when"><time datetime="2026">2026</time></p>
+            <div class="tl__body">
+              <p class="tl__tag">Research paper</p>
+              <h3 class="tl__role">Fake News Detection using Machine Learning Algorithms</h3>
+              <p class="tl__org">Co-author, presented at ICICC-2026 (International Conference on Innovative Computing &amp; Communication)</p>
+              <p>Applied and benchmarked ML classification techniques and contributed to the end-to-end pipeline: preprocessing, feature engineering, model selection and results analysis.</p>
+            </div>
+          </li>
+          <li class="tl">
+            <p class="tl__when"><time datetime="2026-01">Jan 2026</time></p>
+            <div class="tl__body">
+              <h3 class="tl__role">Software Engineering Virtual Experience</h3>
+              <p class="tl__org">Electronic Arts, via Forage</p>
+              <p>Diagnosed a performance bottleneck in a simulated EA Sports College Football exercise by replacing brute-force nested-loop graph traversal with BFS. Wrote a technical spec for a proposed feature covering requirements, design and implementation notes.</p>
+            </div>
+          </li>
+          <li class="tl">
+            <!-- TODO: add the certification date -->
+            <p class="tl__when">Certification</p>
+            <div class="tl__body">
+              <h3 class="tl__role">DSA &amp; Aptitude</h3>
+              <p class="tl__org">Zenith</p>
+              <p>200+ C++ problems across recursion, sorting, dynamic programming, trees and graphs.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ───────────── Skills ───────────── -->
+    <section class="section skills" id="skills" aria-labelledby="skillsTitle">
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__inner">
+          <span>C++</span><span>JavaScript</span><span>Node.js</span><span>Express</span><span>React</span><span>MongoDB</span><span>Socket.IO</span><span>Python</span><span>C</span><span>x86-64 Assembly</span><span>Git</span><span>QEMU</span>
+          <span>C++</span><span>JavaScript</span><span>Node.js</span><span>Express</span><span>React</span><span>MongoDB</span><span>Socket.IO</span><span>Python</span><span>C</span><span>x86-64 Assembly</span><span>Git</span><span>QEMU</span>
+        </div>
+      </div>
+      <div class="wrap">
+        <p class="path">~/skills</p>
+        <h2 class="h2" id="skillsTitle" data-reveal>What I work with</h2>
+
+        <div class="langs">
+          <h3 class="skill-group__title">Languages</h3>
+          <ul class="lang-list">
+            <li><span class="lang">C++</span><span class="level" data-level="3">Proficient</span></li>
+            <li><span class="lang">JavaScript</span><span class="level" data-level="2">Intermediate</span></li>
+            <li><span class="lang">Python</span><span class="level" data-level="1">Beginner</span></li>
+            <li><span class="lang">C · x86-64 Assembly</span><span class="level level--hobby">Hobby OS work</span></li>
+          </ul>
+        </div>
+
+        <div class="skill-groups">
+          <div class="skill-group">
+            <h3 class="skill-group__title">Frontend</h3>
+            <ul class="chips"><li>HTML</li><li>CSS</li><li>Vanilla JavaScript</li><li>React</li><li>Vite</li><li>Recharts</li></ul>
+          </div>
+          <div class="skill-group">
+            <h3 class="skill-group__title">Backend</h3>
+            <ul class="chips"><li>Node.js</li><li>Express</li><li>REST APIs</li><li>JWT auth</li><li>Socket.IO</li></ul>
+          </div>
+          <div class="skill-group">
+            <h3 class="skill-group__title">Data</h3>
+            <ul class="chips"><li>MongoDB / Mongoose</li><li>MongoDB Atlas</li><li>Excel</li><li>Data analysis</li><li>Preprocessing</li><li>Feature engineering</li><li>ML model evaluation</li><li>Data visualisation</li></ul>
+          </div>
+          <div class="skill-group">
+            <h3 class="skill-group__title">Tools</h3>
+            <ul class="chips"><li>Git</li><li>GitHub</li><li>Render</li><li>Cloudinary</li><li>QEMU</li><li>WSL2</li><li>VS Code</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Contact ───────────── -->
+    <section class="section contact" id="contact" aria-labelledby="contactTitle">
+      <div class="wrap contact__grid">
+        <div>
+          <p class="path">~/contact</p>
+          <h2 class="contact__title" id="contactTitle" data-reveal>Let’s build something.</h2>
+          <p class="lead">Hiring, collaborating, or curious about the OS? Email is the fastest way to reach me.</p>
+          <div class="email-row">
+            <a class="email" href="mailto:lakshaykhandelwal1801@gmail.com">lakshaykhandelwal1801@gmail.com</a>
+            <button class="btn btn--ghost btn--sm" type="button" data-copy-email>Copy email</button>
+          </div>
+          <ul class="socials">
+            <li><a class="link" href="https://www.linkedin.com/in/lakshay-khandelwal-5208a3279/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in new tab)</span></a></li>
+            <li><a class="link" href="https://github.com/Luxshayy" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in new tab)</span></a></li>
+            <li><a class="link" href="assets/resume.pdf" download>Résumé (PDF)</a></li>
+          </ul>
+        </div>
+
+        <!-- No backend: this form composes an email in your mail app -->
+        <form class="mailform" id="mailForm" novalidate>
+          <p class="mailform__head" aria-hidden="true">new_message.txt</p>
+          <div class="field">
+            <label for="fName">Your name</label>
+            <input id="fName" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="fMsg">Message</label>
+            <textarea id="fMsg" name="message" rows="5" required></textarea>
+          </div>
+          <p class="field__error" id="formError" role="alert"></p>
+          <button class="btn btn--solid" type="submit" data-magnetic>Open in email app</button>
+          <p class="mailform__note">Opens your mail app with the message filled in.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer__inner">
+      <p>© <span id="year">2026</span> Lakshay Khandelwal. Hand-written HTML, CSS and JavaScript.</p>
+      <p class="footer__hint">Psst: press <kbd>`</kbd> for a shell.</p>
+    </div>
+  </footer>
+
+  <!-- ───────────── Command palette / shell ───────────── -->
+  <dialog class="palette" id="palette" aria-labelledby="paletteLabel">
+    <form method="dialog" class="palette__form" id="paletteForm">
+      <label class="palette__prompt" id="paletteLabel" for="paletteInput"><span class="prompt__user">lakshay@kairox</span><span class="prompt__path">:~$</span></label>
+      <input class="palette__input" id="paletteInput" type="text" autocomplete="off" spellcheck="false"
+             role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list"
+             placeholder="Type a command, or “help”">
+      <button class="palette__esc" type="button" id="paletteClose" aria-label="Close command palette">esc</button>
+    </form>
+    <div class="palette__out" id="paletteOut" aria-live="polite"></div>
+    <ul class="palette__list" id="paletteList" role="listbox" aria-label="Commands"></ul>
+    <p class="palette__foot"><span><kbd>↑</kbd><kbd>↓</kbd> choose</span><span><kbd>↵</kbd> run</span><span><kbd>esc</kbd> close</span></p>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="cursor is-hidden" id="cursor" aria-hidden="true"></div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
