@@ -426,6 +426,31 @@ a.proj__shot:hover { transform: translateY(-6px); border-color: color-mix(in srg
 .vox__words { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem .9rem; font-family: var(--f-mono); font-size: clamp(.65rem, .5rem + .5vw, .85rem); color: var(--muted); }
 .vox__words span:first-child { color: var(--accent); }
 
+/* MindSpace: knowledge graph */
+.art--mind .art__edges line { stroke: var(--line); stroke-width: 1.5; }
+.art--mind .art__nodes circle { fill: var(--panel); stroke: var(--muted); stroke-width: 1.5; }
+.art--mind .art__nodes circle:nth-child(3n+2) { stroke: var(--accent); }
+.art--mind .art__nodes .hub { fill: var(--accent); stroke: none; }
+.art--mind .art__nodes { transform-origin: 320px 200px; transition: transform 1.6s var(--ease-out); transform: scale(.9); }
+.proj.is-seen .art--mind .art__nodes { transform: none; }
+/* Tunexury: circular spectrum */
+.art--tune .art__spectrum { transform-origin: 320px 200px; animation: spin 40s linear infinite; animation-play-state: paused; }
+.proj.is-seen .art--tune .art__spectrum { animation-play-state: running; }
+.art--tune .art__spectrum line { stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+.art--tune .art__spectrum line:nth-child(even) { stroke: color-mix(in srgb, var(--accent) 55%, var(--muted)); }
+.art--tune .art__ring { fill: none; stroke: var(--line); }
+.art--tune .art__ring--b { stroke-dasharray: 2 8; }
+.art--tune .art__core { fill: var(--accent-soft); stroke: var(--accent); }
+@keyframes spin { to { transform: rotate(360deg); } }
+/* The Language of a Rose: rings of "I love you" */
+.art--rose text { font-family: var(--f-text); fill: var(--muted); }
+.art--rose .rose-t1 { font-size: 15px; fill: var(--accent); }
+.art--rose .rose-t2 { font-size: 14px; fill: color-mix(in srgb, var(--accent) 75%, var(--muted)); }
+.art--rose .rose-t3 { font-size: 13px; opacity: .8; }
+.art--rose .rose-t4 { font-size: 12px; opacity: .5; }
+.badge--new { color: var(--accent); }
+.badge--new::before { background: transparent; border: 1px solid currentColor; }
+
 .proj__shot--os { background: #05070B; }
 .qemu {
   position: absolute; inset: 2.1rem 0 0; margin: 0; padding: clamp(.8rem, 2vw, 1.4rem);
@@ -704,6 +729,8 @@ a.proj__shot:hover { transform: translateY(-6px); border-color: color-mix(in srg
   .vox__wave i { animation: none; transform: scaleY(var(--h, .5)); }
   .vox__wave i:nth-child(3n) { --h: .9; } .vox__wave i:nth-child(4n) { --h: .3; } .vox__wave i:nth-child(5n+1) { --h: .7; }
   .art--fin .art__line { stroke-dashoffset: 0; }
+  .art--tune .art__spectrum { animation: none; }
+  .art--mind .art__nodes { transform: none; }
   .marquee__inner { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
   .marquee__inner span:nth-child(n+13) { display: none; }
   .hero__scroll span { animation: none; transform: none; }

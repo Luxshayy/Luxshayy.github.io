@@ -75,7 +75,7 @@
       ['', 'Memory check ............ ok'],
       ['', 'Detecting drives ........ /dev/portfolio'],
       ['ok', '[ ok ] Mounting /home/lakshay'],
-      ['ok', '[ ok ] Loading projects: fintrack remoteshiksha voxora kairox*'],
+      ['ok', '[ ok ] Loading projects: mindspace fintrack remoteshiksha tunexury rose voxora kairox*'],
       ['ok', '[ ok ] Loading research: icicc-2026'],
       ['ok', '[ ok ] Starting display'],
       ['', ''],
@@ -616,7 +616,7 @@
         }).join('\n'));
       } },
       { id: 'whoami', label: 'Who is this?', run: function () { print('Lakshay Khandelwal. B.Tech IT (BPIT, 2026). Builds web apps in JS and Node, solves problems in C++, and is planning an OS in C and x86-64 Assembly.'); } },
-      { id: 'ls', label: 'List projects', run: function () { print('fintrack/  remoteshiksha/  voxora/  kairox*/  snake-game/  tic-tac-toe/  solar-system-animation/'); } },
+      { id: 'ls', label: 'List projects', run: function () { print('mindspace/  fintrack/  remoteshiksha/  tunexury/  language-of-a-rose/  voxora/  kairox*/\nsnake-game/  tic-tac-toe/  solar-system-animation/'); } },
       { id: 'kairox', label: 'About KairoxOS*', run: function () { print('KairoxOS* is a hobby x86-64 OS in C and Assembly, tested in QEMU.\nstatus: <span class="hl">in planning</span>. This shell is a website pretending.\n*working name, subject to change'); } },
       { id: 'clear', label: 'Clear the shell output', run: function () { out.innerHTML = ''; } },
       { id: 'exit', label: 'Close', run: close },
